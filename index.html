@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValkrossMC</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.92)),
+    url("https://media.discordapp.net/attachments/1502043807082877043/1502342353019601046/281cdb8090f173a7.png") center/cover fixed;
+}
+
+/* 🌧️ GOLD RAIN */
+.rain{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+}
+
+.drop{
+position:absolute;
+width:2px;
+height:20px;
+background:linear-gradient(#ffcc00, transparent);
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.85);
+    border-bottom: 1px solid #ffcc00;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 10;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #ffcc00;
+}
+
+/* 👤 LOGIN ICON */
+.login-icon{
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+font-size:26px;
+cursor:pointer;
+}
+
+/* USER NAME */
+.user-name{
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+color:#ffcc00;
+font-weight:bold;
+}
+
+/* 🔐 LOGIN BOX */
+.login-box{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:rgba(0,0,0,0.9);
+border:1px solid #ffcc00;
+padding:25px;
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+z-index:20;
+}
+
+.login-box.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.login-box input{
+padding:10px;
+border:none;
+border-radius:8px;
+margin-bottom:10px;
+width:200px;
+}
+
+.login-box button{
+padding:10px 20px;
+background:#ffcc00;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.left {
+    width: 70%;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    color: #ffcc00;
+    text-shadow: 0 0 25px #ffcc00;
+}
+
+.hero p {
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    background: #ffcc00;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: black;
+    color: #ffcc00;
+    box-shadow: 0 0 15px #ffcc00;
+}
+
+/* RIGHT */
+.right {
+    width: 30%;
+    padding: 40px;
+}
+
+.box {
+    background: rgba(0,0,0,0.65);
+    border: 1px solid #ffcc00;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    transition: 0.3s;
+    backdrop-filter: blur(6px);
+}
+
+.box h2 {
+    color: #ffcc00;
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px #ffcc00;
+}
+
+/* 🧍‍♂️ STEVE */
+.steve{
+position:absolute;
+left:50%;
+top:55%;
+transform:translate(-50%,-50%);
+height:300px;
+z-index:1;
+filter:drop-shadow(0 0 20px #ffcc00);
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translate(-50%,-50%)}
+50%{transform:translate(-50%,-55%)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🌧️ المطر -->
+<div class="rain" id="rain"></div>
+
+<!-- NAV -->
+<div class="navbar">
+    <div><b style="color:#ffcc00;">ValkrossMC</b></div>
+
+    <div id="userArea">
+        <span class="login-icon" onclick="openLogin()">👤</span>
+    </div>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="rules.html">Rules</a>
+        <a href="https://discord.gg/bWpaNahaHf" target="_blank">Discord</a>
+    </div>
+</div>
+
+<!-- LOGIN BOX -->
+<div class="login-box" id="loginBox">
+    <h2>Login</h2>
+    <input type="text" id="mcName" placeholder="Minecraft Username">
+    <br>
+    <button onclick="saveUser()">Enter</button>
+</div>
+
+<!-- STEVE -->
+<img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/32/Steve.png"
+class="steve">
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="left">
+    <div class="hero">
+        <h1>ValkrossMC</h1>
+        <p>Ultimate Minecraft Experience</p>
+
+        <a href="store.html" class="btn">Go to Store</a>
+        <a href="rules.html" class="btn">Server Rules</a>
+    </div>
+</div>
+
+<div class="right">
+
+    <div class="box">
+        <h2>📜 Rules</h2>
+        <p>
+        • No hacking<br>
+        • No abusing bugs<br>
+        • Respect players
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>💬 Discord</h2>
+        <p>Join our community</p>
+        <a class="btn" href="https://discord.gg/bWpaNahaHf">Join</a>
+    </div>
+
+    <div class="box">
+        <h2>🛒 Store</h2>
+        <p>Ranks & perks available</p>
+        <a class="btn" href="store.html">Open</a>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function openLogin(){
+document.getElementById("loginBox").classList.toggle("active");
+}
+
+function saveUser(){
+let name = document.getElementById("mcName").value;
+
+if(name){
+localStorage.setItem("mc_user", name);
+showUser();
+document.getElementById("loginBox").classList.remove("active");
+}
+}
+
+function showUser(){
+let name = localStorage.getItem("mc_user");
+
+if(name){
+document.getElementById("userArea").innerHTML =
+'<span class="user-name">👤 '+name+'</span>';
+}
+}
+
+showUser();
+
+/* RAIN */
+const rain = document.getElementById("rain");
+
+for(let i=0;i<120;i++){
+let drop = document.createElement("div");
+drop.classList.add("drop");
+drop.style.left = Math.random()*window.innerWidth + "px";
+drop.style.animationDuration = (Math.random()*1+0.5)+"s";
+rain.appendChild(drop);
+}
+
+</script>
+
+</body>
+</html>

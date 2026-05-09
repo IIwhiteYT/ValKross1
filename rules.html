@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Server Rules</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.95)),
+    url("https://media.discordapp.net/attachments/1502043807082877043/1502342353019601046/281cdb8090f173a7.png?ex=69ff5cd9&is=69fe0b59&hm=39b902746dd599eb8002e52fb0735a868f017926f6c08e63e9ecd0a16de6f57c&=&format=webp&quality=lossless&width=1016&height=677") center/cover fixed;
+
+    color: white;
+    overflow-x: hidden;
+}
+
+/* 🌧️ YELLOW RAIN */
+.rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 120px;
+    background: linear-gradient(transparent, #ffcc00);
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-120vh); }
+    100% { transform: translateY(120vh); }
+}
+
+/* TOP BUTTONS */
+.top-left, .top-right {
+    position: fixed;
+    top: 15px;
+    background: rgba(0,0,0,0.6);
+    border: 2px solid #ffcc00;
+    padding: 10px 14px;
+    border-radius: 12px;
+    z-index: 10;
+}
+
+.top-left { left: 15px; }
+.top-right { right: 15px; }
+
+.top-left a, .top-right a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    margin-top: 80px;
+    position: relative;
+    z-index: 2;
+}
+
+.title h1 {
+    font-size: 55px;
+    color: #ffcc00;
+    text-shadow: 0 0 25px #ffcc00;
+}
+
+.title p {
+    color: white;
+    font-size: 16px;
+}
+
+/* DISCORD TEXT */
+.discord-text {
+    text-align: center;
+    margin-top: 10px;
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+}
+
+.discord-text a {
+    color: #ffcc00;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* BOX */
+.card {
+    display: flex;
+    gap: 10px;
+    background: rgba(0,0,0,0.75);
+    border: 2px solid white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* TEXT */
+.en, .ar {
+    width: 50%;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.en { color: #ff3b3b; }
+
+.ar {
+    color: #ff3b3b;
+    direction: rtl;
+    text-align: right;
+}
+
+/* SECTION TITLE */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffcc00;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🌧️ RAIN -->
+<div class="rain" id="rain"></div>
+
+<!-- TOP LEFT MUSIC -->
+<div class="top-left">
+    🎵 <a href="https://youtu.be/uwrh-qzwy3A" target="_blank">Music</a>
+</div>
+
+<!-- TOP RIGHT HOME -->
+<div class="top-right">
+    🏠 <a href="index.html">Home</a>
+</div>
+
+<!-- TITLE -->
+<div class="title">
+    <h1>SERVER RULES</h1>
+    <p>Read carefully before playing</p>
+</div>
+
+<!-- DISCORD -->
+<div class="discord-text">
+    Join Discord:
+    <a href="https://discord.gg/bWpaNahaHf" target="_blank">
+        press here and go to the discord server
+    </a>
+</div>
+
+<!-- RULES -->
+<div class="container">
+
+    <div class="card">
+        <div class="en">
+            <div class="section-title">📜 General Rules </div>
+            • No hacking<br>
+            • No bugs abuse<br>
+            • Respect players<br>
+            • No impersonation<br>
+            • No griefing
+        </div>
+
+        <div class="ar">
+            <div class="section-title">📜 القوانين العامة </div>
+            • ممنوع الهكر<br>
+            • ممنوع استغلال الأخطاء<br>
+            • احترام اللاعبين<br>
+            • ممنوع انتحال الشخصية<br>
+            • ممنوع التخريب
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="en">
+            <div class="section-title">💬 Chat Rules </div>
+            • No spam<br>
+            • No toxicity<br>
+            • No racism<br>
+            • Be respectful
+        </div>
+
+        <div class="ar"> 
+            <div class="section-title">💬 قوانين الشات </div>
+            • ممنوع السبام<br>
+            • ممنوع السمية<br>
+            • ممنوع العنصرية<br>
+            • احترام الآخرين
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="en">
+            <div class="section-title">🎮 Gameplay Rules </div>
+            • No stealing<br>
+            • No cheating<br>
+            • No unfair mods<br>
+            • Follow events
+        </div>
+
+        <div class="ar">
+            <div class="section-title">🎮 قوانين اللعب </div>
+            • ممنوع السرقة<br>
+            • ممنوع الغش<br>
+            • ممنوع المودات الغير عادلة<br>
+            • احترام الأحداث
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="en">
+            <div class="section-title">⚠ Punishments</div>
+            • Mute<br>
+            • Kick<br>
+            • Temp Ban<br>
+            • Permanent Ban
+        </div>
+
+        <div class="ar">
+            <div class="section-title">⚠ العقوبات</div>
+            • كتم<br>
+            • طرد<br>
+            • حظر مؤقت<br>
+            • حظر دائم
+        </div>
+    </div>
+
+</div>
+
+<!-- RAIN SCRIPT -->
+<script>
+const rain = document.getElementById("rain");
+
+for(let i = 0; i < 120; i++){
+    let drop = document.createElement("div");
+    drop.classList.add("drop");
+
+    drop.style.left = Math.random() * 100 + "vw";
+    drop.style.animationDuration = (Math.random() * 1 + 0.4) + "s";
+    drop.style.opacity = Math.random();
+
+    rain.appendChild(drop);
+}
+</script>
+
+</body>
+</html>

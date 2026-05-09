@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valkross Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.95)),
+    url("https://media.discordapp.net/attachments/1502043807082877043/1502342353019601046/281cdb8090f173a7.png") center/cover fixed;
+}
+
+/* 🌧️ GOLD RAIN */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 16px;
+    background: #ffcc00;
+    box-shadow: 0 0 6px #ffcc00;
+    animation: fall linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    z-index: 2;
+    position: relative;
+}
+
+.icon {
+    padding: 10px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.icon:hover{
+    transform: scale(1.05);
+}
+
+.discord {
+    background: #5865F2;
+    color: white;
+}
+
+.buyicon {
+    background: #ffcc00;
+    color: black;
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    margin-top: 20px;
+    z-index: 2;
+    position: relative;
+}
+
+.title h1 {
+    font-size: 55px;
+    color: #ffcc00;
+    text-shadow: 0 0 25px #ffcc00;
+}
+
+/* INFO */
+.info {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #ffcc00;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+/* BACK BUTTON */
+.back-home {
+    text-align: center;
+    margin-top: 25px;
+    z-index: 2;
+    position: relative;
+}
+
+.back-home a {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ffcc00;
+    color: black;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-home a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffcc00;
+}
+
+/* STORE GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+    z-index: 2;
+    position: relative;
+}
+
+/* CARD */
+.card {
+    background: rgba(0,0,0,0.65);
+    border: 1px solid #ffcc00;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #ffcc00;
+}
+
+.rank {
+    color: #ffcc00;
+    font-size: 20px;
+}
+
+.price {
+    margin: 10px 0;
+}
+
+/* BUY BUTTON */
+.buy {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #ffcc00;
+    color: black;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ffcc00;
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain" id="rain"></div>
+
+<div class="topbar">
+       <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>    </div>
+</div>
+
+<div class="title">
+    <h1>🛒 Valkross Store</h1> 
+    <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>
+</div>
+
+<div class="info">
+    Open a ticket in Discord to purchase ranks.
+</div>
+
+<div class="back-home">
+    <a href="index.html">⬅ Back Home</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="rank">👑 VALKROSS</div>
+        <div class="price">$5</div>
+        <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>
+    </div>
+
+    <div class="card">
+        <div class="rank">⚡ MVP</div>
+        <div class="price">$4</div>
+        <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>    
+    </div>
+
+    <div class="card">
+        <div class="rank">💎 VIP</div>
+        <div class="price">$3</div>
+        <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>   
+    </div>
+
+    <div class="card">
+        <div class="rank">🔥 ELITE</div>
+        <div class="price">$2</div>
+        <a class="buy" href="https://discord.com/channels/1490124497930555482/1494043130020888687">Buy</a>
+    </div>
+
+</div>
+
+<script>
+const rain = document.getElementById("rain");
+
+for (let i = 0; i < 60; i++) { // نقصنا العدد باش ما يعلقش
+    let drop = document.createElement("div");
+    drop.classList.add("drop");
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.animationDuration = (Math.random() * 1 + 0.8) + "s";
+    rain.appendChild(drop);
+}
+</script>
+
+</body>
+</html>
